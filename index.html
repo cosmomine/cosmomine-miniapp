@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COSMOMINE</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d20;color:white;font-family:Arial,sans-serif;padding:20px}
+header{text-align:center;padding:20px 0}
+.logo{font-size:30px;font-weight:bold;color:#72eaff;letter-spacing:3px}
+.sub,.muted{color:#a9b7d4;font-size:13px}
+.card{background:linear-gradient(145deg,#172b55,#10172f);border:1px solid #294879;border-radius:18px;padding:20px;margin:16px 0}
+h2{font-size:19px}
+.balance{font-size:36px;font-weight:bold;color:#70edff;margin:12px 0}
+.package{font-size:28px;color:#70edff;font-weight:bold}
+button{width:100%;border:0;border-radius:12px;padding:14px;background:linear-gradient(90deg,#1689e9,#26d5dc);color:#061326;font-size:16px;font-weight:bold;margin-top:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#101a35;padding:14px;border-radius:12px}
+.stat strong{display:block;color:#70edff;font-size:18px;margin-top:8px}
+footer{text-align:center;color:#8190b0;font-size:11px;margin:22px 0}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🌌 COSMOMINE</div>
+<div class="sub">EXPLORE • MINE • COLLECT</div>
+</header>
+<div class="card">
+<h2>🚀 My Mining Balance</h2>
+<div class="balance">$0.00</div>
+<div class="muted">Virtual reward balance</div>
+<button onclick="alert('Mining feature is not connected yet.')">START MINING</button>
+</div>
+<div class="card">
+<h2>🎁 Free Package</h2>
+<div class="package">$2.00</div>
+<p class="muted">Free package for new members</p>
+<p>Daily reward: <b>$0.20</b></p>
+<button onclick="alert('Package activation is not connected yet.')">ACTIVATE FREE PACKAGE</button>
+</div>
+<div class="grid">
+<div class="stat">Minimum withdrawal<strong>$1.00</strong></div>
+<div class="stat">Referral bonus<strong>$0.01</strong></div>
+</div>
+<div class="card">
+<h2>👥 Invite Friends</h2>
+<p class="muted">Invite friends and see referral information.</p>
+<button onclick="alert('Referral system is not connected yet.')">INVITE FRIENDS</button>
+</div>
+<div class="card">
+<h2>📢 Join Our Telegram Channel</h2>
+<p class="muted">Join our official channel for updates.</p>
+<button onclick="window.open('https://t.me/trustedearningzone00','_blank')">JOIN CHANNEL</button>
+</div>
+<div class="card">
+<h2>💸 Withdraw</h2>
+<p class="muted">USDT / TON</p>
+<button onclick="alert('Withdrawal is not available yet.')">WITHDRAW</button>
+</div>
+<footer>COSMOMINE © 2026<br>Virtual rewards are not real or guaranteed payments.</footer>
+<script>
+if(window.Telegram && Telegram.WebApp){
+Telegram.WebApp.ready();
+Telegram.WebApp.expand();
+}
+</script>
+</body>
+</html>
