@@ -66,6 +66,32 @@ if(window.Telegram && Telegram.WebApp){
 Telegram.WebApp.ready();
 Telegram.WebApp.expand();
 }
-</script>
+const tg = window.Telegram.WebApp;
+
+async function connectCosmomine() {
+  const initData = tg.initData;
+
+  if (!initData) {
+    console.log("Open COSMOMINE inside Telegram");
+    return;
+  }
+
+  const response = await fetch(
+    "https://tbqbserkydasqekxzdln.supabase.co/functions/v1/cosmomine-api",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": "sb_publishable_6P98scMK-e_3H_TEMWPfYw_tXOYUfXG"
+      },
+      body: JSON.stringify({ initData })
+    }
+  );
+
+  const result = await response.json();
+  console.log("COSMOMINE:", result);
+}
+
+connectCosmomine();</script>
 </body>
 </html>
