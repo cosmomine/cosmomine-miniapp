@@ -47,8 +47,10 @@ footer{text-align:center;color:#8190b0;font-size:11px;margin:22px 0}
 </div>
 <div class="card">
 <h2>👥 Invite Friends</h2>
-<p class="muted">Invite friends and see referral information.</p>
-<button onclick="alert('Referral system is not connected yet.')">INVITE FRIENDS</button>
+<p class="muted">Invite friends and earn $0.01 for each eligible new member.</p>
+<p id="referralLink">Your referral link will appear here.</p>
+<button onclick="inviteFriends()">INVITE FRIENDS</button>
+<button onclick="copyReferralLink()">COPY LINK</button>
 </div>
 <div class="card">
 <h2>📢 Join Our Telegram Channel</h2>
@@ -61,7 +63,48 @@ footer{text-align:center;color:#8190b0;font-size:11px;margin:22px 0}
 <button onclick="alert('Withdrawal is not available yet.')">WITHDRAW</button>
 </div>
 <footer>COSMOMINE © 2026<br>Virtual rewards are not real or guaranteed payments.</footer>
-<script>
+function getReferralLink() {
+  const tg = window.Telegram.WebApp;
+  const user = tg.initDataUnsafe?.user;
+
+  if (!user) return "";
+
+  return "https://t.me/CosmoMine_OfficialBot?startapp=ref_" + user.id;
+}
+
+function inviteFriends() {
+  const link = getReferralLink();
+
+  if (!link) {
+    alert("Please open COSMOMINE inside Telegram.");
+    return;
+  }
+
+  const shareText = "Join COSMOMINE using my referral link:\n" + link;
+
+  window.Telegram.WebApp.openTelegramLink(
+    "https://t.me/share/url?url=" +
+    encodeURIComponent(link) +
+    "&text=" +
+    encodeURIComponent("Join COSMOMINE and start earning virtual rewards!")
+  );
+}
+
+function copyReferralLink() {
+  const link = getReferralLink();
+
+  if (!link) {
+    alert("Open COSMOMINE inside Telegram.");
+    return;
+  }
+
+  navigator.clipboard.writeText(link)
+    .then(() => alert("Referral link copied!"))
+    .catch(() => alert("Could not copy link."));
+}
+
+document.getElementById("referralLink").textContent =
+  getReferralLink() || "Open inside Telegram to get your link.";<script>
 if(window.Telegram && Telegram.WebApp){
 Telegram.WebApp.ready();
 Telegram.WebApp.expand();
