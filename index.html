@@ -58,9 +58,22 @@ footer{text-align:center;color:#8190b0;font-size:11px;margin:22px 0}
 <a href="https://t.me/cosmomine1" target="_blank" class="button">JOIN CHANNEL</a>
 </div>
 <div class="card">
-<h2>💸 Withdraw</h2>
-<p class="muted">USDT / TON</p>
-<button onclick="alert('Withdrawal is not available yet.')">WITHDRAW</button>
+  <h2>💸 Withdraw</h2>
+  <p class="muted">Minimum withdrawal: $1.00</p>
+
+  <input id="withdrawAmount" type="number"
+    min="1" step="0.01" placeholder="Enter amount in USD">
+
+  <select id="withdrawMethod">
+    <option value="USDT">USDT</option>
+    <option value="TON">TON</option>
+  </select>
+
+  <input id="walletAddress" type="text"
+    placeholder="Enter your wallet address">
+
+  <button onclick="submitWithdrawal()">SUBMIT WITHDRAWAL</button>
+  <p id="withdrawMessage" class="muted"></p>
 </div>
 <footer>COSMOMINE © 2026<br>Virtual rewards are not real or guaranteed payments.</footer>
 <script>function getReferralLink() {
