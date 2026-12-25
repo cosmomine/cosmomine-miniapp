@@ -150,5 +150,143 @@ async function connectCosmomine() {
 }
 
 connectCosmomine();console.log("COSMOMINE SCRIPT LOADED");</script>
+  
+<style>
+#cosmoAdmin {
+  display:none;
+  background:#14213d;
+  color:white;
+  padding:16px;
+  margin:20px 0;
+  border-radius:14px;
+}
+#cosmoAdmin button {
+  padding:10px 14px;
+  margin:5px;
+  border:0;
+  border-radius:8px;
+  font-weight:bold;
+}
+.cosmoRequest {
+  background:#202f50;
+  padding:12px;
+  margin:12px 0;
+  border-radius:10px;
+  overflow-wrap:anywhere;
+}
+</style>
+
+<div id="cosmoAdmin">
+  <h2>🔐 COSMOMINE ADMIN</h2>
+  <button onclick="loadCosmoRequests()">Refresh Requests</button>
+  <div id="cosmoAdminMessage">Loading...</div>
+  <div id="cosmoRequestList"></div>
+</div>
+
+<script>
+const COSMO_ADMIN_ID = "8698704911";
+const COSMO_ADMIN_URL =
+"https://tbqbserkydasqekxzdln.supabase.co/functions/v1/cosmomine-admin";
+
+const cosmoTelegram = window.Telegram?.WebApp;
+
+function cosmoEscape(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+async function cosmoAdminCall(data) {
+  const response = await fetch(COSMO_ADMIN_URL, {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({
+      ...data,
+      initData:cosmoTelegram?.initData || ""
+    })
+  });
+
+  const result = await response.json();
+
+  if (!response.ok || !result.success) {
+    throw new Error(result.error || result.message || "Request failed");
+  }
+
+  return result;
+}
+
+async function loadCosmoRequests() {
+  const message = document.getElementById("cosmoAdminMessage");
+  const list = document.getElementById("cosmoRequestList");
+
+  message.textContent = "Loading requests...";
+  list.innerHTML = "";
+
+  try {
+    const result = await cosmoAdminCall({action:"list"});
+    const requests = result.requests || [];
+
+    message.textContent = requests.length
+      ? requests.length + " pending request(s)"
+      : "No pending withdrawals.";
+
+    requests.forEach(r => {
+      const card = document.createElement("div");
+      card.className = "cosmoRequest";
+
+      card.innerHTML = `
+        <b>Request #${cosmoEscape(r.request_id)}</b>
+        <p>User: ${cosmoEscape(r.telegram_id)}</p>
+        <p>Username: ${cosmoEscape(r.username || "N/A")}</p>
+        <p>Amount: $${cosmoEscape(r.amount)}</p>
+        <p>Method: ${cosmoEscape(r.method)}</p>
+        <p>Wallet: ${cosmoEscape(r.wallet_address)}</p>
+        <p>Status: ${cosmoEscape(r.status)}</p>
+        <button onclick="processCosmoRequest(${Number(r.request_id)},'approved')">
+          Approve
+        </button>
+        <button onclick="processCosmoRequest(${Number(r.request_id)},'rejected')">
+          Reject
+        </button>
+      `;
+
+      list.appendChild(card);
+    });
+
+  } catch (error) {
+    message.textContent = "Error: " + error.message;
+  }
+}
+
+async function processCosmoRequest(id, decision) {
+  const warning = decision === "approved"
+    ? "আপনি কি এই Request-এর পেমেন্ট নিজে পাঠিয়েছেন? পাঠানোর পরেই Approve করুন।"
+    : "এই Request Reject করে ব্যবহারকারীর ব্যালেন্স ফেরত দেবেন?";
+
+  if (!confirm(warning)) return;
+
+  try {
+    await cosmoAdminCall({
+      action:"process",
+      request_id:id,
+      decision:decision
+    });
+
+    alert("Request updated successfully.");
+    loadCosmoRequests();
+
+  } catch (error) {
+    alert("Error: " + error.message);
+  }
+}
+
+if (cosmoTelegram?.initDataUnsafe?.user?.id?.toString() === COSMO_ADMIN_ID) {
+  document.getElementById("cosmoAdmin").style.display = "block";
+  loadCosmoRequests();
+}
+</script>
 </body>
 </html>
+
+
